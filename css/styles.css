@@ -12,32 +12,44 @@
 }
 
 :root {
-    /* Color Palette - Elegant & Modern */
-    --primary-coral: #FF6B9D;
-    --primary-teal: #4ECDC4;
-    --primary-peach: #FFB88C;
-    --accent-coral: #FF4D7A;
-    --accent-teal: #2EB8B0;
-    --accent-peach: #FF9D6B;
-    --text-dark: #2C3E50;
-    --text-medium: #5A6C7D;
-    --text-light: #7F8C9A;
+    /* Color Palette - Clean & Professional (Medical Style) */
+    --primary-coral: #1E88E5;
+    /* primary calming blue */
+    --primary-teal: #26A69A;
+    /* teal/green accent */
+    --primary-peach: #81D4FA;
+    /* soft supporting blue */
+    --accent-coral: #1565C0;
+    --accent-teal: #00897B;
+    --accent-peach: #4FC3F7;
+    --text-dark: #12324A;
+    --text-medium: #48637A;
+    --text-light: #7E92A8;
     --white: #FFFFFF;
-    --bg-light: #FFF8F5;
-    --bg-section: #F5F0ED;
-    --shadow: rgba(0, 0, 0, 0.1);
-    --shadow-hover: rgba(0, 0, 0, 0.15);
+    --bg-light: #F5FBFF;
+    --bg-section: #E8F3FF;
+    --shadow: rgba(15, 35, 52, 0.12);
+    --shadow-hover: rgba(15, 35, 52, 0.18);
 }
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
+    line-height: 1.7;
     color: var(--text-dark);
-    background: linear-gradient(135deg, #FFF8F5 0%, #F5F0ED 50%, #FFE8E0 100%);
+    background: linear-gradient(135deg, #F5FBFF 0%, #E3F2FD 50%, #E0F7FA 100%);
     background-attachment: fixed;
     min-height: 100vh;
     overflow-x: hidden;
-    background-image: url("koko galery\pic.webp");
+}
+
+/* Accessible focus states */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--accent-teal);
+    outline-offset: 3px;
 }
 
 
@@ -65,15 +77,50 @@ body {
 }
 
 .logo {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    margin-left:0px;
+    gap: 0.6rem;
     text-decoration: none;
-    transition: transform 0.3s ease;
+    color: var(--white);
+    transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
 .logo:hover {
-    transform: scale(1.05);
+    transform: translateY(-1px);
+    opacity: 0.95;
+}
+
+.logo-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: radial-gradient(circle at 30% 20%, var(--primary-peach), var(--primary-teal));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--white);
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.logo-text-main {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.logo-text-sub {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
 }
 
 .nav-links {
@@ -81,6 +128,7 @@ body {
     list-style: none;
     gap: 2rem;
     flex-wrap: wrap;
+    align-items: center;
 }
 
 .nav-links a {
@@ -137,11 +185,12 @@ body {
     color: rgba(255, 255, 255, 0.8);
     text-decoration: none;
     line-height: 2;
-    transition: color 0.3s ease;
+    transition: color 0.3s ease, transform 0.3s ease;
 }
 
 .footer-section a:hover {
     color: var(--primary-teal);
+    transform: translateY(-1px);
 }
 
 .footer-bottom {
@@ -149,7 +198,52 @@ body {
     margin-top: 2rem;
     padding-top: 2rem;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Social media icons */
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.social-links a {
+    text-decoration: none;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.social-icon.telegram {
+    background-color: #0088cc;
+}
+
+.social-icon.facebook {
+    background-color: #1877f2;
+}
+
+.social-icon.twitter {
+    background-color: #1da1f2;
+}
+
+.social-links a:hover .social-icon,
+.social-links a:focus-visible .social-icon {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 0 16px rgba(255, 255, 255, 0.55);
 }
 
 
@@ -207,8 +301,7 @@ body {
 .hero {
     background: linear-gradient(135deg, var(--primary-coral) 0%, var(--primary-teal) 100%);
     color: var(--white);
-    padding: 6rem 2rem;
-    text-align: center;
+    padding: 4rem 2rem;
     position: relative;
     overflow: hidden;
 }
@@ -224,31 +317,61 @@ body {
     animation: pulse 15s infinite;
 }
 
-.hero-content {
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
     position: relative;
     z-index: 1;
-    max-width: 800px;
-    margin: 0 auto;
+}
+
+.hero-content {
+    text-align: left;
 }
 
 .hero h1 {
     font-size: 3.5rem;
     margin-bottom: 1rem;
     animation: fadeInUp 1s ease-out;
+    line-height: 1.2;
 }
 
 .hero p {
     font-size: 1.4rem;
     margin-bottom: 2rem;
     animation: fadeInUp 1.2s ease-out;
+    line-height: 1.6;
+    opacity: 0.95;
 }
 
 .hero-buttons {
     display: flex;
     gap: 1rem;
-    justify-content: center;
+    justify-content: flex-start;
     flex-wrap: wrap;
     animation: fadeInUp 1.4s ease-out;
+}
+
+.hero-image {
+    position: relative;
+    animation: fadeInUp 1.1s ease-out;
+}
+
+.hero-img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    object-fit: cover;
+    max-height: 500px;
+    transition: transform 0.3s ease;
+}
+
+.hero-img:hover {
+    transform: scale(1.02);
 }
 
 
@@ -617,21 +740,17 @@ body {
 
 @media (max-width: 768px) {
     .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: linear-gradient(135deg, var(--primary-coral), var(--primary-teal));
-        flex-direction: column;
-        padding: 1rem;
-        box-shadow: 0 5px 10px var(--shadow);
-    }
-    .nav-links.active {
         display: flex;
+        position: static;
+        flex-direction: column;
+        width: 100%;
+        padding: 0.75rem 0 0.25rem;
+        background: transparent;
+        box-shadow: none;
+        gap: 0.75rem;
     }
     .mobile-menu-toggle {
-        display: block;
+        display: none;
     }
     .hero h1 {
         font-size: 2.5rem;

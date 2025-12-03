@@ -4,21 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us - Kokob Psychological Counseling</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
     <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo">
+            <a href="../index.html" class="logo">
                 <span class="logo-mark">K</span>
                 <span class="logo-text">
                     <span class="logo-text-main">Kokob Counseling</span>
                     <span class="logo-text-sub">Student Mental Health Support</span>
                 </span>
             </a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle mobile menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html">Home</a></li>
+                <li><a href="../index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="services.html">Services</a></li>
                 <li><a href="resources.html">Resources</a></li>
@@ -102,7 +107,7 @@
             </div>
             <div class="footer-section">
                 <h3>Quick Links</h3>
-                <p><a href="index.html">Home</a></p>
+                <p><a href="../index.html">Home</a></p>
                 <p><a href="about.html">About Us</a></p>
                 <p><a href="services.html">Services</a></p>
                 <p><a href="resources.html">Resources</a></p>
@@ -139,6 +144,42 @@
         </div>
     </footer>
 
+    <!-- Mobile Menu JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const navLinks = document.getElementById('navLinks');
+            
+            if (mobileMenuToggle && navLinks) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    const isExpanded = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+                    mobileMenuToggle.setAttribute('aria-expanded', !isExpanded);
+                    navLinks.classList.toggle('nav-links-active');
+                    mobileMenuToggle.classList.toggle('mobile-menu-toggle-active');
+                });
+                
+                const navLinksItems = navLinks.querySelectorAll('a');
+                navLinksItems.forEach(link => {
+                    link.addEventListener('click', function() {
+                        navLinks.classList.remove('nav-links-active');
+                        mobileMenuToggle.classList.remove('mobile-menu-toggle-active');
+                        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                    });
+                });
+                
+                document.addEventListener('click', function(event) {
+                    const isClickInsideNav = navLinks.contains(event.target);
+                    const isClickOnToggle = mobileMenuToggle.contains(event.target);
+                    
+                    if (!isClickInsideNav && !isClickOnToggle && navLinks.classList.contains('nav-links-active')) {
+                        navLinks.classList.remove('nav-links-active');
+                        mobileMenuToggle.classList.remove('mobile-menu-toggle-active');
+                        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+        });
+    </script>
     
 </html>
 

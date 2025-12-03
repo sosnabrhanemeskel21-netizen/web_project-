@@ -752,11 +752,28 @@ textarea:focus-visible {
     .mobile-menu-toggle {
         display: none;
     }
+    .hero {
+        padding: 3rem 1rem;
+    }
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+    }
+    .hero-content {
+        text-align: center;
+    }
     .hero h1 {
         font-size: 2.5rem;
     }
     .hero p {
         font-size: 1.2rem;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+    .hero-img {
+        max-height: 350px;
     }
     .section-title {
         font-size: 2rem;
@@ -836,13 +853,19 @@ textarea:focus-visible {
 
 @media (max-width: 480px) {
     .hero {
-        padding: 4rem 1rem;
+        padding: 2.5rem 1rem;
+    }
+    .hero-container {
+        gap: 1.5rem;
     }
     .hero h1 {
         font-size: 2rem;
     }
     .hero p {
         font-size: 1rem;
+    }
+    .hero-img {
+        max-height: 280px;
     }
     .btn {
         padding: 0.8rem 1.5rem;

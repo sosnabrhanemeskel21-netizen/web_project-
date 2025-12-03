@@ -783,12 +783,14 @@ textarea:focus-visible {
         max-height: 0;
         overflow: hidden;
         transition: max-height 0.3s ease, padding 0.3s ease;
+        z-index: 1000;
     }
     
     .nav-links-active {
         display: flex;
-        max-height: 500px;
+        max-height: 600px;
         padding: 1rem 0;
+        overflow-y: auto;
     }
     
     .nav-links li {
@@ -797,18 +799,25 @@ textarea:focus-visible {
     }
     
     .nav-links li:last-child {
-        border-bottom: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
     
     .nav-links a {
         display: block;
         width: 100%;
-        padding: 1rem 2rem;
+        padding: 1.1rem 2rem;
         border-radius: 0;
         text-align: left;
+        font-size: 1rem;
     }
     
-    .nav-links a:hover {
+    /* Ensure About Me link is visible and accessible */
+    .nav-links li:last-child a {
+        font-weight: 500;
+    }
+    
+    .nav-links a:hover,
+    .nav-links a:focus {
         background-color: rgba(255, 255, 255, 0.15);
         transform: none;
     }
